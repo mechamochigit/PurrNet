@@ -391,8 +391,8 @@ namespace PurrNet.Modules
             if (!asServer)
                 return;
 
-            // Don't destroy any GameObjects if we are in the process of unloading the scene ourselves
-            if (!_scenes.TryGetSceneState(scene, out _))
+            // Don't destroy any GameObjects if we are in the process of unloading the scene ourselves, or if we're the one disconnecting
+            if (!_scenes.TryGetSceneState(scene, out _) || _playersManager.IsLocalPlayer(player) || _playersManager.players.Count == 0)
                 return;
             
             var owned = ownerships.TryGetOwnedObjects(player);
