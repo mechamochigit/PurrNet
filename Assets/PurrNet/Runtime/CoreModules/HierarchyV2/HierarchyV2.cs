@@ -1126,6 +1126,7 @@ namespace PurrNet.Modules
                 for (var i = 0; i < createdNids.Count; i++)
                 {
                     var nid = createdNids[i];
+                    nid._cachedHasConnectedOwner = true; // hack so that the object spawned by another player isn't considered owned by us during early spawn
                     nid.SetIdentity(_manager, this, _sceneId, _asServer, isHost);
                     RegisterIdentity(nid, false, false);
                 }

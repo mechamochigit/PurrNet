@@ -289,7 +289,7 @@ namespace PurrNet
         /// </summary>
         public bool hasConnectedOwner => _cachedHasConnectedOwner;
 
-        private bool _cachedHasConnectedOwner;
+        internal bool _cachedHasConnectedOwner;
 
         private bool ComputeHasConnectedOwner()
         {
