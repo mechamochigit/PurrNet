@@ -148,8 +148,6 @@ namespace PurrNet.Modules
             _prefabsPool = NetworkPoolManager.GetPool(manager);
 
             UnityLatestUpdate.TriggerPendingAsaps();
-
-            SetupSceneObjects(scene);
         }
 
         public void PromoteToServerModule()
@@ -243,7 +241,7 @@ namespace PurrNet.Modules
 
         readonly List<GameObjectPrototype> _defaultPrototypes = new List<GameObjectPrototype>();
 
-        private void SetupSceneObjects(Scene scene)
+        internal void SetupSceneObjects(Scene scene)
         {
             if (_manager.TryGetModule<HierarchyFactory>(!_asServer, out var factory) &&
                 factory.TryGetHierarchy(_sceneId, out var other))

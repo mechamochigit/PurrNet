@@ -122,10 +122,12 @@ namespace PurrNet.Modules
             for (int i = 0; i < _clientSpawnValidators.Count; i++)
                 hierarchy.onClientSpawnValidate += _clientSpawnValidators[i];
 
-            hierarchy.Enable();
-
             _rawHierarchies.Add(hierarchy);
             _hierarchies.Add(scene, hierarchy);
+            
+            hierarchy.SetupSceneObjects(sceneState.scene);
+
+            hierarchy.Enable();
         }
 
         private void OnSentSpawnPacket(PlayerID player, SceneID scene, NetworkID identity) =>
